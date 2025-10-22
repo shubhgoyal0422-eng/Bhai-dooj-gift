@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bhai Dooj Surprise — Nainsi Didi 💖</title>
+<style>
+  :root{
+    --bg1:#fff0f5;
+    --bg2:#fff7f0;
+    --accent:#ff3b7a;
+    --soft:#ff7fb3;
+  }
+  *{box-sizing:border-box}
+  body,html{height:100%;margin:0;font-family: "Segoe UI", Roboto, "Noto Sans", sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2));overflow:hidden;color:#333}
+  .page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px;transition:all .45s ease;backdrop-filter: blur(0px);}
+  .hidden{transform:translateX(120%);opacity:0;pointer-events:none}
+  .title{font-size:2.2rem;color:var(--accent);text-align:center;margin-bottom:6px}
+  .subtitle{font-size:1rem;color:#6b2b45;margin-bottom:18px}
+  .card{width:100%;max-width:720px;background:rgba(255,255,255,0.9);border-radius:18px;box-shadow:0 8px 30px rgba(0,0,0,0.12);padding:24px;text-align:center}
+  input[type="text"]{width:100%;padding:12px 14px;font-size:1rem;border-radius:10px;border:1px solid #f0cfe0;margin:12px 0}
+  button{padding:10px 18px;border-radius:12px;border:none;background:var(--accent);color:white;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(255,59,122,0.18)}
+  .small{font-size:.9rem;color:#7a3b56;margin-top:10px}
+  .hint{color:#b33a62;margin-top:8px;font-weight:600}
+  /* falling petals / hearts */
+  .petal, .heart {
+    position:fixed;
+    top:-80px;
+    pointer-events:none;
+    z-index:2;
+    will-change:transform;
+    opacity:0.95;
+  }
+  /* final page decorative area */
+  .final-content{display:flex;flex-direction:column;align-items:center;gap:10px}
+  .hearts-wrap{position:relative;width:100%;height:260px;overflow:hidden}
+  .shayari{max-width:720px;padding:18px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.92), rgba(255,250,250,0.95));box-shadow:0 6px 20px rgba(0,0,0,0.06);font-size:1.1rem;color:#5b2337}
+  .signature{font-weight:700;color:var(--accent);margin-top:8px}
+  footer.small{position:absolute;left:12px;bottom:10px;color:#a34a74;font-size:.85rem}
+  .skip{background:transparent;border:2px solid var(--soft);color:var(--soft);padding:8px 12px;border-radius:10px;margin-left:10px}
+  /* responsive */
+  @media(max-width:480px){
+    .title{font-size:1.6rem}
+    .shayari{font-size:1rem}
+  }
+</style>
+</head>
+<body>
+<!-- Page 1 -->
+<section id="page1" class="page">
+  <div class="card">
+    <div class="title">🌸 Happy Bhai Dooj, Nainsi Didi! 🌸</div>
+    <div class="subtitle">Chalo pehle ek chhota sa game — mummy ka naam batao 🤗</div>
+    <input id="mummyInput" type="text" placeholder="Mummy ka naam likho..." autocomplete="off" />
+    <div style="display:flex;justify-content:center;margin-top:8px">
+      <button id="mummyBtn">Submit</button>
+      <button id="mummySkip" class="skip">Skip</button>
+    </div>
+    <div id="mummyHint" class="hint" aria-live="polite" style="display:none"></div>
+    <div class="small">Hint: Tumne bataya tha — ek pyaara sa naam 😊</div>
+  </div>
+</section>
+
+<!-- Page 2 -->
+<section id="page2" class="page hidden">
+  <div class="card">
+    <div class="title">🌼 Sahi! Ab agli sawaal</div>
+    <div class="subtitle">Papa ka naam kya hai? 😄</div>
+    <input id="papaInput" type="text" placeholder="Papa ka naam likho..." autocomplete="off" />
+    <div style="display:flex;justify-content:center;margin-top:8px">
+      <button id="papaBtn">Submit</button>
+      <button id="papaSkip" class="skip">Skip</button>
+    </div>
+    <div id="papaHint" class="hint" aria-live="polite" style="display:none"></div>
+    <div class="small">Agar yaad nahi toh 'Skip' kar de — surprise fir bhi milega 🎁</div>
+  </div>
+</section>
+
+<!-- Page 3 - Final -->
+<section id="page3" class="page hidden">
+  <div class="card">
+    <div class="title">💖 Surprise! Khub saare dil aur kuch shayari 💖</div>
+    <div class="final-content">
+      <div class="hearts-wrap" id="heartsWrap"></div>
+
+      <div class="shayari" id="shayariBox">
+        <div style="font-size:1.15rem">🌷 Kuch pyaari shayari tumhare liye —</div>
+        <p style="margin:10px 0 0">
+          <strong>“Rishton ki meethi baton se</strong><br>
+          <strong>Ghar mera roshan hai;</strong><br>
+          <strong>Teri hasi, Nainsi Didi,</strong><br>
+          <strong>Mere din ko har pal khushnuma banati hai.”</strong>
+        </p>
+        <p style="margin:12px 0 0">
+          <em>“Didi, tera saath mere liye sabse badi taqat hai —</em><br>
+          <em>Har tang moment mein tu hi mera smile ka reason hai.”</em>
+        </p>
+      </div>
+
+      <div style="margin-top:10px;text-align:center">
+        <div style="font-size:1.05rem">🎵 Aur ek chhota sa message tumhare liye:</div>
+        <div class="signature">— Tumhara pyaara bhai (♥️) </div>
+        <div style="margin-top:8px;color:#8a3b59">Mummy: <strong id="mummyShow">Sunita</strong> • Papa: <strong id="papaShow">Sanjay</strong></div>
+      </div>
+
+      <div style="margin-top:14px">
+        <button id="replayBtn">Phir se dekho ✨</button>
+        <button id="downloadBtn" class="skip">Save as image</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="small">Scan karke khola gaya — special Bhai Dooj surprise</footer>
+
+<!-- background music (may be blocked by browser autoplay policies) -->
+<audio id="bgAudio" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/02/16/audio_8d6a4a0fb3.mp3?filename=acoustic-folk-guitar-112504.mp3" type="audio/mpeg">
+  <!-- fallback -->
+</audio>
+
+<script>
+  // Pre-known answers (from you)
+  const correctMummy = "sunita";
+  const correctPapa = "sanjay";
+
+  const page1 = document.getElementById('page1');
+  const page2 = document.getElementById('page2');
+  const page3 = document.getElementById('page3');
+
+  const mummyInput = document.getElementById('mummyInput');
+  const mummyBtn = document.getElementById('mummyBtn');
+  const mummyHint = document.getElementById('mummyHint');
+  const mummySkip = document.getElementById('mummySkip');
+
+  const papaInput = document.getElementById('papaInput');
+  const papaBtn = document.getElementById('papaBtn');
+  const papaHint = document.getElementById('papaHint');
+  const papaSkip = document.getElementById('papaSkip');
+
+  const mummyShow = document.getElementById('mummyShow');
+  const papaShow = document.getElementById('papaShow');
+
+  const bgAudio = document.getElementById('bgAudio');
+
+  // attempt counts for gentle hints
+  let mummyAttempts = 0;
+  let papaAttempts = 0;
+
+  function goToPage(from, to){
+    from.classList.add('hidden');
+    to.classList.remove('hidden');
+  }
+
+  function playMusic(){
+    bgAudio.play().catch(()=>{/* autoplay blocked, user will need to tap */});
+  }
+
+  // Page 1 logic
+  mummyBtn.addEventListener('click', ()=>{
+    const val = (mummyInput.value || "").trim().toLowerCase();
+    mummyAttempts++;
+    if(val === correctMummy){
+      mummyHint.style.display='none';
+      mummyShow.textContent = capitalize(correctMummy);
+      playTransitionToPage2();
+    } else {
+      mummyHint.style.display='block';
+      if(mummyAttempts===1) mummyHint.textContent = "Arre thoda sa galat — try again 😊";
+      else if(mummyAttempts===2) mummyHint.textContent = "Hint: Naam Sunita jaisa hai.";
+      else mummyHint.textContent = "Nahi yaad? 'Skip' karke aage badho.";
+    }
+  });
+
+  mummySkip.addEventListener('click', ()=>{
+    mummyShow.textContent = capitalize(correctMummy);
+    playTransitionToPage2();
+  });
+
+  function playTransitionToPage2(){
+    // fun little confetti of flowers
+    burstPetals(18);
+    setTimeout(()=> goToPage(page1,page2),700);
+  }
+
+  // Page 2 logic
+  papaBtn.addEventListener('click', ()=>{
+    const val = (papaInput.value || "").trim().toLowerCase();
+    papaAttempts++;
+    if(val === correctPapa){
+      papaHint.style.display='none';
+      papaShow.textContent = capitalize(correctPapa);
+      playTransitionToPage3();
+    } else {
+      papaHint.style.display='block';
+      if(papaAttempts===1) papaHint.textContent = "Oops, try again 😉";
+      else if(papaAttempts===2) papaHint.textContent = "Hint: Papa ka naam Sanjay jaisa hai.";
+      else papaHint.textContent = "Skip karna hai? Aage surprise hai!";
+    }
+  });
+
+  papaSkip.addEventListener('click', ()=>{
+    papaShow.textContent = capitalize(correctPapa);
+    playTransitionToPage3();
+  });
+
+  function playTransitionToPage3(){
+    burstHearts(20);
+    setTimeout(()=> {
+      goToPage(page2,page3);
+      startFinalAnimations();
+    },700);
+  }
+
+  // Final page animations
+  const heartsWrap = document.getElementById('heartsWrap');
+  function startFinalAnimations(){
+    // start music
+    playMusic();
+    // start creating hearts and petals
+    for(let i=0;i<120;i++){
+      setTimeout(()=> spawnHeart(), i*120);
+    }
+    for(let i=0;i<80;i++){
+      setTimeout(()=> spawnPetal(), i*160);
+    }
+  }
+
+  function spawnPetal(){
+    const d = document.createElement('img');
+    d.src = 'https://i.ibb.co/q5c4N7s/petal.png'; // small petal image
+    d.className = 'petal';
+    const size = 26 + Math.random()*46;
+    d.style.width = size+'px';
+    d.style.left = Math.random()*(window.innerWidth-40)+'px';
+    d.style.transform = `rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(d);
+    const dur = 6 + Math.random()*6;
+    d.animate([
+      { transform: `translateY(-30px) rotate(${Math.random()*180}deg)`, opacity:0.9 },
+      { transform: `translateY(${window.innerHeight+60}px) rotate(${Math.random()*720}deg)`, opacity:0.95 }
+    ], { duration: dur*1000, easing:'linear' });
+    setTimeout(()=> d.remove(), (dur+0.3)*1000);
+  }
+
+  function spawnHeart(){
+    const h = document.createElement('div');
+    h.className = 'heart';
+    const size = 18 + Math.random()*36;
+    h.style.width = size+'px';
+    h.style.height = size+'px';
+    h.style.left = Math.random()*(window.innerWidth-40)+'px';
+    h.style.top = (Math.random()*40 - 60) + 'px';
+    h.style.background = 'radial-gradient(circle at 30% 30%, #ff6ea0, #ff3b7a)';
+    h.style.borderRadius = '50%';
+    h.style.transform = 'rotate(45deg)';
+    // make heart shape via before/after pseudo not available; use simple rotated square + :after via SVG would be complex; keep as circle-ish
+    heartsWrap.appendChild(h);
+    const dur = 4 + Math.random()*5;
+    h.animate([
+      { transform: `translateY(0px) scale(1)`, opacity:1 },
+      { transform: `translateY(${200 + Math.random()*300}px) scale(1.05)`, opacity:0.12 }
+    ], { duration: dur*1000, easing:'ease-out' });
+    setTimeout(()=> h.remove(), dur*1000 + 200);
+  }
+
+  function burstPetals(n=20){
+    for(let i=0;i<n;i++){
+      setTimeout(()=> spawnPetal(), i*30);
+    }
+  }
+  function burstHearts(n=15){
+    for(let i=0;i<n;i++){
+      setTimeout(()=> spawnHeart(), i*30);
+    }
+  }
+
+  function capitalize(s){ if(!s) return s; return s[0].toUpperCase() + s.slice(1); }
+
+  // replay button
+  document.getElementById('replayBtn').addEventListener('click', ()=>{
+    // reset to first page
+    page3.classList.add('hidden');
+    page1.classList.remove('hidden');
+    // reset inputs
+    mummyInput.value = '';
+    papaInput.value = '';
+    mummyHint.style.display='none';
+    papaHint.style.display='none';
+    // stop music
+    try { bgAudio.pause(); bgAudio.currentTime = 0; } catch(e){}
+    // clear hearts
+    heartsWrap.innerHTML = '';
+  });
+
+  // simple save as image (screenshot of the card area) - uses html2canvas unavailable offline; fallback: alert
+  document.getElementById('downloadBtn').addEventListener('click', ()=>{
+    alert("Save-image feature needs internet libraries. For now: press Ctrl+P in browser → 'Save as PDF' to keep a copy.");
+  });
+
+  // Auto-focus first input
+  setTimeout(()=> mummyInput.focus(),400);
+
+  // Allow Enter key to submit
+  mummyInput.addEventListener('keydown', (e)=>{ if(e.key==='Enter') mummyBtn.click(); });
+  papaInput.addEventListener('keydown', (e)=>{ if(e.key==='Enter') papaBtn.click(); });
+
+  // start small gentle petal flow on load
+  setTimeout(()=>{ for(let i=0;i<8;i++) setTimeout(()=> spawnPetal(), i*350); }, 600);
+
+  // unlock audio on first user gesture if blocked
+  document.body.addEventListener('click', function one(){ playMusic(); document.body.removeEventListener('click', one); }, {once:true});
+
+</script>
+</body>
+</html>
